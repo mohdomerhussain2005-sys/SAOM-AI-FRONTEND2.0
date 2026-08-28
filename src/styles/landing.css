@@ -1,0 +1,1708 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+/* ============================================================
+   SAOM-AI — LANDING PAGE
+   ============================================================ */
+
+.saom {
+  --void: #050607;
+  --surface: #0c0f13;
+  --surface-raised: #12161b;
+  --line: #24282e;
+  --line-soft: #1a1e23;
+
+  --ink: #edeff2;
+  --ink-dim: #9aa0a8;
+  --ink-faint: #5c6169;
+
+  --blue: #6ea8fe;
+  --blue-dim: rgba(110, 168, 254, 0.14);
+  --amber: #e8a23d;
+  --red: #ef5b5b;
+  --green: #4fd18b;
+
+  --font-display: "Manrope", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --container: 1440px;
+  --nav-height: 72px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+.saom *,
+.saom *::before,
+.saom *::after {
+  box-sizing: border-box;
+}
+
+.saom a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.saom button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+.saom :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.saom-inner {
+  width: min(100%, var(--container));
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.saom-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.saom-tone-detect {
+  color: var(--red);
+}
+
+.saom-tone-analyze {
+  color: var(--blue);
+}
+
+.saom-tone-orchestrate {
+  color: var(--amber);
+}
+
+.saom-tone-respond {
+  color: var(--green);
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+
+.saom-cursor-dot,
+.saom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2000;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.saom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--ink);
+}
+
+.saom-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(237, 239, 242, 0.35);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    margin 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.saom-cursor-ring.is-interactive {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: var(--blue);
+  background: rgba(110, 168, 254, 0.08);
+}
+
+.saom-cursor-ring.is-inspect {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .saom.has-custom-cursor,
+  .saom.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================
+   BACKDROP
+   ============================================================ */
+
+.saom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 900px 560px at 82% 6%,
+      rgba(110, 168, 254, 0.06),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 640px 480px at 6% 96%,
+      rgba(110, 168, 254, 0.035),
+      transparent 60%
+    );
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.saom-nav-wrap {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 200;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+  padding: 0 20px;
+
+  pointer-events: none;
+}
+
+.saom-nav {
+  width: min(100%, 1100px);
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 10px 10px 10px 18px;
+
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+
+  background: rgba(9, 11, 14, 0.68);
+
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    padding 0.4s ease,
+    box-shadow 0.4s ease;
+
+  pointer-events: auto;
+}
+
+.saom-nav.is-scrolled {
+  background: rgba(9, 11, 14, 0.9);
+  border-color: var(--line);
+
+  padding-top: 7px;
+  padding-bottom: 7px;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.saom-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+
+  color: var(--ink);
+
+  white-space: nowrap;
+}
+
+.saom-nav-mark {
+  width: 22px;
+  height: 22px;
+
+  flex: 0 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+
+  background: var(--ink);
+  color: var(--void);
+}
+
+.saom-nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  min-width: 0;
+}
+
+.saom-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 14px;
+
+  font-size: 13.5px;
+  color: var(--ink-dim);
+
+  border-radius: 999px;
+
+  white-space: nowrap;
+}
+
+.saom-nav-link.is-active {
+  color: var(--ink);
+}
+
+.saom-nav-pill {
+  position: absolute;
+  inset: 0;
+
+  background: var(--surface-raised);
+  border-radius: 999px;
+
+  z-index: -1;
+}
+
+.saom-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  flex: 0 0 auto;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  padding: 9px 16px;
+
+  border-radius: 999px;
+
+  background: var(--ink);
+  color: var(--void);
+
+  white-space: nowrap;
+}
+
+.saom-nav-toggle {
+  display: none;
+
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.saom-mobile-sheet {
+  position: fixed;
+  inset: 0;
+
+  z-index: 199;
+
+  background: rgba(5, 6, 7, 0.98);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 32px;
+}
+
+.saom-mobile-link {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 7vw, 30px);
+  font-weight: 700;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--line-soft);
+
+  color: var(--ink-dim);
+}
+
+.saom-mobile-link.is-active {
+  color: var(--ink);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.saom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  font-size: 14.5px;
+  font-weight: 600;
+
+  min-height: 48px;
+
+  padding: 13px 22px;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.saom-btn-primary {
+  background: var(--ink);
+  color: var(--void);
+}
+
+.saom-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.saom-btn-icon {
+  display: inline-flex;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.saom-hero {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, var(--container));
+  min-height: 100svh;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding:
+    clamp(108px, 13vh, 138px)
+    clamp(20px, 4vw, 56px)
+    clamp(44px, 7vh, 70px);
+
+  overflow: hidden;
+}
+
+.saom-hero-badge {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  gap: 8px;
+
+  margin-bottom: clamp(22px, 3vh, 30px);
+}
+
+.saom-hero-badge .dot {
+  width: 5px;
+  height: 5px;
+
+  flex: 0 0 5px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow: 0 0 6px rgba(79, 209, 139, 0.8);
+}
+
+.saom-hero-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.92fr);
+
+  gap: clamp(28px, 4vw, 64px);
+
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.saom-hero-copy {
+  min-width: 0;
+}
+
+.saom-hero-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+
+  font-size: clamp(42px, 5.3vw, 76px);
+
+  line-height: 0.99;
+
+  letter-spacing: -0.035em;
+
+  max-width: 760px;
+
+  margin: 0 0 clamp(22px, 3vh, 30px);
+
+  overflow-wrap: break-word;
+}
+
+.saom-hero-headline .line {
+  display: block;
+  overflow: hidden;
+}
+
+.saom-hero-headline .line span {
+  display: inline-block;
+}
+
+.saom-hero-desc {
+  font-size: clamp(15px, 1.25vw, 18px);
+
+  line-height: 1.6;
+
+  color: var(--ink-dim);
+
+  max-width: 510px;
+
+  margin: 0 0 clamp(26px, 4vh, 38px);
+}
+
+.saom-hero-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+}
+
+.saom-secondary-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 14.5px;
+  font-weight: 600;
+
+  color: var(--ink);
+
+  padding: 13px 4px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.saom-hero-visual {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  height: clamp(300px, 34vw, 440px);
+
+  overflow: visible;
+}
+
+.saom-scroll-cue {
+  position: absolute;
+
+  bottom: 22px;
+  left: clamp(20px, 4vw, 56px);
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+
+  letter-spacing: 0.14em;
+
+  color: var(--ink-faint);
+}
+
+.saom-scroll-cue-line {
+  width: 22px;
+  height: 1px;
+
+  background: var(--line);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.saom-scroll-cue-line::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--ink);
+
+  transform: translateX(-100%);
+
+  animation: saom-cue-sweep 2.2s ease-in-out infinite;
+}
+
+@keyframes saom-cue-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================================
+   HERO VISUALIZATION
+   ============================================================ */
+
+.saom-core-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+
+  overflow: visible;
+}
+
+/* ============================================================
+   SHARED SECTIONS
+   ============================================================ */
+
+.saom-section {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, var(--container));
+
+  margin: 0 auto;
+
+  padding:
+    clamp(80px, 10vw, 120px)
+    clamp(20px, 4vw, 56px);
+}
+
+.saom-section-tight {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.saom-section-head {
+  max-width: 620px;
+
+  margin-bottom: clamp(42px, 6vw, 64px);
+}
+
+.saom-section-title {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  font-size: clamp(28px, 3.4vw, 42px);
+
+  letter-spacing: -0.025em;
+
+  line-height: 1.1;
+
+  margin: 14px 0 0;
+}
+
+/* ============================================================
+   PROBLEM STATEMENT
+   ============================================================ */
+
+.saom-statement {
+  text-align: left;
+
+  max-width: 920px;
+}
+
+.saom-statement-text {
+  font-family: var(--font-display);
+
+  font-weight: 600;
+
+  font-size: clamp(26px, 4vw, 46px);
+
+  line-height: 1.32;
+
+  letter-spacing: -0.02em;
+
+  color: var(--ink-faint);
+}
+
+.saom-statement-text .lit {
+  color: var(--ink);
+}
+
+/* ============================================================
+   PIPELINE
+   ============================================================ */
+
+.saom-pipeline-pin {
+  position: relative;
+
+  height: 420vh;
+}
+
+.saom-pipeline-stage-wrap {
+  position: sticky;
+
+  top: 0;
+
+  height: 100svh;
+  height: 100dvh;
+
+  padding-top: 112px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.saom-pipeline-head {
+  width: min(100%, var(--container));
+
+  margin: 0 auto 40px;
+
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.saom-pipeline-index {
+  display: flex;
+
+  gap: 28px;
+
+  width: min(100%, var(--container));
+
+  margin: 0 auto 8px;
+
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+.saom-pipeline-index-item {
+  font-family: var(--font-mono);
+
+  font-size: 11px;
+
+  letter-spacing: 0.1em;
+
+  color: var(--ink-faint);
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding-bottom: 10px;
+
+  border-bottom: 2px solid var(--line-soft);
+
+  flex: 1;
+
+  min-width: 0;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.saom-pipeline-index-item.is-active {
+  color: var(--ink);
+  border-color: var(--blue);
+}
+
+.saom-pipeline-body {
+  width: min(100%, var(--container));
+
+  margin: 0 auto;
+
+  padding-inline: clamp(20px, 4vw, 56px);
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  gap: clamp(32px, 5vw, 56px);
+
+  align-items: center;
+
+  flex: 1;
+
+  min-height: 0;
+}
+
+.saom-pipeline-copy {
+  position: relative;
+
+  min-height: 220px;
+
+  min-width: 0;
+}
+
+.saom-pipeline-stage-panel {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.saom-pipeline-num {
+  font-family: var(--font-mono);
+
+  font-size: 13px;
+
+  margin-bottom: 16px;
+}
+
+.saom-pipeline-heading {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  font-size: clamp(26px, 2.6vw, 36px);
+
+  letter-spacing: -0.02em;
+
+  margin: 0 0 16px;
+}
+
+.saom-pipeline-desc {
+  font-size: 15px;
+
+  line-height: 1.65;
+
+  color: var(--ink-dim);
+
+  max-width: 420px;
+
+  margin: 0;
+}
+
+.saom-pipeline-stage {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 260px;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+}
+
+.saom-pipeline-track-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+
+  overflow: visible;
+}
+
+.saom-pipeline-annotation {
+  position: absolute;
+
+  top: 8%;
+  right: 4%;
+
+  font-family: var(--font-mono);
+
+  font-size: 11.5px;
+
+  color: var(--ink-dim);
+
+  background: rgba(12, 15, 19, 0.85);
+
+  border: 1px solid var(--line);
+
+  border-radius: var(--radius-sm);
+
+  padding: 9px 12px;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  max-width: 220px;
+}
+
+/* ============================================================
+   AUTONOMY
+   ============================================================ */
+
+.saom-autonomy-track {
+  position: relative;
+
+  height: 3px;
+
+  background: var(--line);
+
+  border-radius: 2px;
+
+  margin: 60px 0 44px;
+
+  overflow: hidden;
+}
+
+.saom-autonomy-fill {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--ink-faint),
+    var(--blue)
+  );
+
+  border-radius: 2px;
+}
+
+.saom-autonomy-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+.saom-autonomy-card {
+  padding: 22px 4px 0;
+
+  border-top: 2px solid var(--line);
+
+  transition: border-color 0.3s ease;
+}
+
+.saom-autonomy-card.is-active {
+  border-color: var(--blue);
+}
+
+.saom-autonomy-label {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  font-size: 17px;
+
+  margin-bottom: 10px;
+}
+
+.saom-autonomy-desc {
+  font-size: 13.5px;
+
+  line-height: 1.6;
+
+  color: var(--ink-dim);
+}
+
+/* ============================================================
+   VISIBILITY / METRICS
+   ============================================================ */
+
+.saom-visibility-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 1px;
+
+  background: var(--line);
+
+  border: 1px solid var(--line);
+
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+}
+
+.saom-metric {
+  min-width: 0;
+
+  background: var(--surface);
+
+  padding: 32px 26px;
+}
+
+.saom-metric-value {
+  font-family: var(--font-display);
+
+  font-weight: 800;
+
+  font-size: clamp(26px, 2.6vw, 34px);
+
+  letter-spacing: -0.015em;
+
+  margin-bottom: 8px;
+}
+
+.saom-metric-label {
+  font-size: 13px;
+
+  color: var(--ink-dim);
+
+  line-height: 1.5;
+}
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+
+.saom-final {
+  text-align: center;
+
+  padding-top: 60px;
+  padding-bottom: 140px;
+}
+
+.saom-final-text {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+
+  font-size: clamp(32px, 5vw, 58px);
+
+  letter-spacing: -0.025em;
+
+  line-height: 1.08;
+
+  max-width: 780px;
+
+  margin: 0 auto 40px;
+}
+
+.saom-final-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.saom-footer {
+  position: relative;
+
+  z-index: 1;
+
+  width: min(100%, var(--container));
+
+  margin: 0 auto;
+
+  border-top: 1px solid var(--line-soft);
+
+  padding:
+    26px
+    clamp(20px, 4vw, 56px);
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 12.5px;
+
+  color: var(--ink-faint);
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+/* ============================================================
+   LARGE LAPTOPS
+   ============================================================ */
+
+@media (max-width: 1200px) {
+  .saom {
+    --container: 1180px;
+  }
+
+  .saom-nav {
+    max-width: 1000px;
+  }
+
+  .saom-hero-grid {
+    gap: 32px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(40px, 5.3vw, 68px);
+  }
+
+  .saom-hero-visual {
+    height: clamp(280px, 34vw, 400px);
+  }
+}
+
+/* ============================================================
+   TABLET / SMALL LAPTOP
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .saom-hero {
+    min-height: auto;
+
+    padding-top: 120px;
+    padding-bottom: 70px;
+  }
+
+  .saom-hero-grid {
+    grid-template-columns: 1fr;
+
+    gap: 36px;
+  }
+
+  .saom-hero-copy {
+    max-width: 760px;
+  }
+
+  .saom-hero-visual {
+    height: min(420px, 50vw);
+
+    min-height: 280px;
+
+    order: 0;
+  }
+
+  .saom-pipeline-stage-wrap {
+    height: 100svh;
+    height: 100dvh;
+
+    padding-top: 100px;
+  }
+
+  .saom-pipeline-body {
+    grid-template-columns: 1fr;
+
+    gap: 28px;
+  }
+
+  .saom-pipeline-copy {
+    min-height: 170px;
+  }
+
+  .saom-pipeline-stage {
+    min-height: 220px;
+  }
+
+  .saom-visibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .saom-autonomy-grid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+}
+
+/* ============================================================
+   NAVIGATION COLLAPSE
+   ============================================================ */
+
+@media (max-width: 860px) {
+  .saom-nav {
+    max-width: 700px;
+  }
+
+  .saom-nav-links {
+    display: none;
+  }
+
+  .saom-nav-cta {
+    display: none;
+  }
+
+  .saom-nav-toggle {
+    display: flex;
+  }
+}
+
+/* ============================================================
+   TABLET PORTRAIT
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .saom-nav-wrap {
+    top: 12px;
+
+    padding-inline: 12px;
+  }
+
+  .saom-nav {
+    padding: 9px 9px 9px 14px;
+  }
+
+  .saom-hero {
+    padding-top: 108px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(40px, 8vw, 62px);
+  }
+
+  .saom-hero-desc {
+    max-width: 600px;
+  }
+
+  .saom-hero-visual {
+    height: 330px;
+  }
+
+  .saom-scroll-cue {
+    display: none;
+  }
+
+  .saom-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .saom-pipeline-pin {
+    height: 380vh;
+  }
+
+  .saom-pipeline-index {
+    gap: 12px;
+  }
+
+  .saom-pipeline-index-item {
+    font-size: 9px;
+  }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .saom {
+    overflow-x: clip;
+  }
+
+  .saom-inner {
+    padding-inline: 20px;
+  }
+
+  .saom-nav-wrap {
+    top: 10px;
+
+    padding-inline: 10px;
+  }
+
+  .saom-nav {
+    width: 100%;
+
+    padding: 8px 8px 8px 13px;
+  }
+
+  .saom-nav-brand {
+    font-size: 14px;
+  }
+
+  .saom-nav-mark {
+    width: 21px;
+    height: 21px;
+
+    flex-basis: 21px;
+  }
+
+  .saom-hero {
+    min-height: auto;
+
+    padding:
+      105px
+      20px
+      60px;
+  }
+
+  .saom-hero-grid {
+    gap: 30px;
+  }
+
+  .saom-hero-badge {
+    margin-bottom: 22px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(38px, 11vw, 54px);
+
+    line-height: 1;
+
+    margin-bottom: 22px;
+  }
+
+  .saom-hero-desc {
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+  }
+
+  .saom-hero-actions {
+    gap: 12px;
+  }
+
+  .saom-btn {
+    min-height: 46px;
+
+    padding: 12px 18px;
+
+    font-size: 14px;
+  }
+
+  .saom-hero-visual {
+    width: 100%;
+
+    height: 280px;
+
+    min-height: 260px;
+  }
+
+  .saom-section {
+    padding:
+      72px
+      20px;
+  }
+
+  .saom-section-head {
+    margin-bottom: 42px;
+  }
+
+  .saom-section-title {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .saom-statement-text {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .saom-pipeline-pin {
+    height: 360vh;
+  }
+
+  .saom-pipeline-stage-wrap {
+    padding-top: 90px;
+
+    justify-content: center;
+  }
+
+  .saom-pipeline-index {
+    display: none;
+  }
+
+  .saom-pipeline-head {
+    padding-inline: 20px;
+
+    margin-bottom: 28px;
+  }
+
+  .saom-pipeline-body {
+    padding-inline: 20px;
+
+    gap: 18px;
+  }
+
+  .saom-pipeline-copy {
+    min-height: 170px;
+  }
+
+  .saom-pipeline-heading {
+    font-size: 27px;
+  }
+
+  .saom-pipeline-desc {
+    font-size: 14px;
+  }
+
+  .saom-pipeline-stage {
+    min-height: 200px;
+  }
+
+  .saom-pipeline-annotation {
+    font-size: 9px;
+
+    max-width: 170px;
+
+    padding: 7px 9px;
+  }
+
+  .saom-autonomy-track {
+    margin-top: 44px;
+    margin-bottom: 34px;
+  }
+
+  .saom-autonomy-grid {
+    gap: 18px;
+  }
+
+  .saom-visibility-grid {
+    grid-template-columns: 1fr;
+
+    border-radius: 10px;
+  }
+
+  .saom-metric {
+    padding: 25px 22px;
+  }
+
+  .saom-metric-value {
+    font-size: 30px;
+  }
+
+  .saom-final {
+    padding-top: 40px;
+
+    padding-bottom: 96px;
+  }
+
+  .saom-final-text {
+    font-size: clamp(31px, 9vw, 44px);
+
+    margin-bottom: 32px;
+  }
+
+  .saom-final-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .saom-final-actions .saom-btn {
+    width: min(100%, 280px);
+  }
+
+  .saom-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+}
+
+/* ============================================================
+   VERY SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 390px) {
+  .saom-nav-brand {
+    font-size: 13px;
+  }
+
+  .saom-hero {
+    padding-top: 100px;
+  }
+
+  .saom-hero-headline {
+    font-size: 37px;
+  }
+
+  .saom-hero-visual {
+    height: 245px;
+  }
+
+  .saom-btn {
+    width: 100%;
+  }
+
+  .saom-secondary-link {
+    width: 100%;
+
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   LANDSCAPE LAPTOPS WITH LIMITED HEIGHT
+   ============================================================ */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .saom-hero {
+    min-height: 100dvh;
+
+    padding-top: 105px;
+    padding-bottom: 38px;
+  }
+
+  .saom-hero-badge {
+    margin-bottom: 18px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(40px, 5vw, 64px);
+
+    margin-bottom: 20px;
+  }
+
+  .saom-hero-desc {
+    font-size: 15px;
+
+    margin-bottom: 24px;
+  }
+
+  .saom-hero-visual {
+    height: clamp(260px, 34vh, 340px);
+  }
+
+  .saom-scroll-cue {
+    bottom: 14px;
+  }
+}
+
+/* ============================================================
+   EXTRA SMALL HEIGHT — 720P LAPTOPS
+   ============================================================ */
+
+@media (min-width: 769px) and (max-height: 740px) {
+  .saom-nav-wrap {
+    top: 10px;
+  }
+
+  .saom-nav {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .saom-hero {
+    padding-top: 86px;
+    padding-bottom: 28px;
+  }
+
+  .saom-hero-grid {
+    gap: 24px;
+  }
+
+  .saom-hero-badge {
+    margin-bottom: 14px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(36px, 4.8vw, 58px);
+
+    margin-bottom: 17px;
+  }
+
+  .saom-hero-desc {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+  }
+
+  .saom-hero-visual {
+    height: 280px;
+  }
+
+  .saom-btn {
+    min-height: 43px;
+
+    padding: 10px 18px;
+  }
+
+  .saom-scroll-cue {
+    display: none;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .saom *,
+  .saom *::before,
+  .saom *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .saom-cursor-dot,
+  .saom-cursor-ring {
+    display: none !important;
+  }
+}
+/* ============================================================
+   SHORT DESKTOP SCREENS
+   Prevent hero from becoming taller than the viewport
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-height: 820px) {
+  .saom-hero {
+    padding-top: 88px;
+    padding-bottom: 32px;
+  }
+
+  .saom-hero-grid {
+    gap: 32px;
+  }
+
+  .saom-hero-badge {
+    margin-bottom: 16px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(38px, 4.7vw, 62px);
+    margin-bottom: 18px;
+  }
+
+  .saom-hero-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    max-width: 470px;
+  }
+
+  .saom-hero-visual {
+    height: min(40vw, 350px);
+    min-height: 260px;
+  }
+
+  .saom-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+
+  .saom-scroll-cue {
+    bottom: 10px;
+  }
+}
+
+/* ============================================================
+   VERY SHORT LAPTOPS
+   ============================================================ */
+
+@media (min-width: 1025px) and (max-height: 700px) {
+  .saom-hero {
+    padding-top: 78px;
+    padding-bottom: 24px;
+  }
+
+  .saom-hero-headline {
+    font-size: clamp(34px, 4.4vw, 54px);
+    margin-bottom: 14px;
+  }
+
+  .saom-hero-desc {
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+
+  .saom-hero-visual {
+    height: 260px;
+    min-height: 240px;
+  }
+
+  .saom-hero-badge {
+    margin-bottom: 12px;
+  }
+
+  .saom-scroll-cue {
+    display: none;
+  }
+}
